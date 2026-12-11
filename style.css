@@ -1,0 +1,501 @@
+/* =========================================================
+   TRANSGOIS - style.css
+   Cores: azul royal, vermelho, branco e amarelo
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap");
+
+
+/* ---------- 1. VARIÁVEIS ---------- */
+:root {
+  --azul: #1b3fa8;
+  --azul-escuro: #122b78;
+  --vermelho: #d0202b;
+  --vermelho-escuro: #a8161f;
+  --amarelo: #f5c518;
+  --branco: #ffffff;
+  --fundo-alt: #f1f4fb;
+  --texto: #1c2333;
+  --texto-suave: #55607a;
+  --borda: #d6dcec;
+
+  --fonte-titulo: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --fonte-texto: "Source Sans 3", Arial, sans-serif;
+
+  --largura-maxima: 1100px;
+}
+
+
+/* ---------- 2. BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--branco);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--azul);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+  color: var(--azul);
+}
+
+:focus-visible {
+  outline: 3px solid var(--vermelho);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. COMPONENTES ---------- */
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--branco);
+  background-color: var(--vermelho);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botao:hover {
+  background-color: var(--vermelho-escuro);
+}
+
+
+/* ---------- 4. CABEÇALHO ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--branco);
+  border-bottom: 4px solid var(--vermelho);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5rem;
+}
+
+.logo__imagem {
+  height: 3.25rem;
+  width: auto;
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.menu__lista a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--texto);
+  padding: 0.25rem 0;
+  border-bottom: 3px solid transparent;
+}
+
+.menu__lista a:hover {
+  border-bottom-color: var(--amarelo);
+}
+
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  padding: 5rem 0;
+  background-color: var(--azul);
+  border-bottom: 10px solid var(--amarelo);
+}
+
+.hero__conteudo {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero__titulo {
+  max-width: 18ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 800;
+  color: var(--branco);
+}
+
+.hero__texto {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  color: #e3e9fb;
+}
+
+.hero__marca {
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--branco);
+  border-radius: 10px;
+  border-top: 8px solid var(--vermelho);
+}
+
+.hero__logo-panco {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
+.hero__marca p {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 6. SEÇÕES ---------- */
+.secao {
+  padding: 4.5rem 0;
+}
+
+.secao__titulo {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+}
+
+.secao__subtitulo {
+  margin-bottom: 2.5rem;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 7. SOBRE ---------- */
+.sobre__conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.sobre__texto p {
+  max-width: 60ch;
+  margin-bottom: 1rem;
+}
+
+.sobre__imagem img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--fundo-alt);
+  border-radius: 8px;
+}
+
+.sobre__imagem figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 8. PRODUTOS ---------- */
+.produtos {
+  background-color: var(--fundo-alt);
+}
+
+.produtos__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.produto {
+  overflow: hidden;
+  background-color: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.produto:hover {
+  border-color: var(--vermelho);
+}
+
+.produto__imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--borda);
+}
+
+.produto__nome {
+  margin: 1rem 1.25rem 0.25rem;
+  font-size: 1.25rem;
+}
+
+.produto__descricao {
+  margin: 0 1.25rem 1.5rem;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 9. DIFERENCIAIS ---------- */
+.diferenciais__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.diferencial {
+  padding-left: 1.25rem;
+  border-left: 5px solid var(--amarelo);
+}
+
+.diferencial h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.diferencial p {
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 10. CONTATO E MAPA ---------- */
+.contato {
+  background-color: var(--fundo-alt);
+}
+
+.contato__conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contato__info address {
+  margin-bottom: 1.5rem;
+  font-style: normal;
+}
+
+.contato__info p {
+  margin-bottom: 0.75rem;
+}
+
+.mapa {
+  overflow: hidden;
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+}
+
+.mapa__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.formulario {
+  padding: 2rem;
+  background-color: var(--branco);
+  border: 2px solid var(--borda);
+  border-top: 6px solid var(--azul);
+  border-radius: 8px;
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.formulario__campo label {
+  font-weight: 600;
+}
+
+.formulario__campo input,
+.formulario__campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  color: var(--texto);
+  background-color: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 6px;
+}
+
+.formulario__campo input:focus,
+.formulario__campo textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+}
+
+.formulario__campo textarea {
+  resize: vertical;
+}
+
+
+/* ---------- 11. RODAPÉ ---------- */
+.rodape {
+  padding: 2rem 0;
+  color: #e3e9fb;
+  background-color: var(--azul-escuro);
+  border-top: 6px solid var(--vermelho);
+}
+
+.rodape__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rodape__logo {
+  height: 2.5rem;
+  width: auto;
+}
+
+
+/* ---------- 12. RESPONSIVO ---------- */
+@media (max-width: 768px) {
+  .cabecalho__conteudo {
+    flex-direction: column;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .menu__lista {
+    justify-content: center;
+  }
+
+  html {
+    scroll-padding-top: 9rem;
+  }
+
+  .hero {
+    padding: 3.5rem 0;
+  }
+
+  .secao {
+    padding: 3rem 0;
+  }
+
+  .hero__conteudo,
+  .sobre__conteudo,
+  .contato__conteudo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .rodape__conteudo {
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* ---------- CARD COMO LINK ---------- */
+.produto__link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.produto__link .produto {
+  height: 100%;
+}
+
+.produto__ver-mais {
+  display: inline-block;
+  margin: 0 1.25rem 1.25rem;
+  font-weight: 600;
+  color: var(--vermelho);
+}
+
+.produto__link:hover .produto {
+  border-color: var(--vermelho);
+}
+
+
+/* ---------- PÁGINAS DE CATEGORIA ---------- */
+.pagina-topo {
+  padding: 3rem 0;
+  background-color: var(--azul);
+  border-bottom: 8px solid var(--amarelo);
+}
+
+.pagina-topo__titulo {
+  margin: 0.75rem 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--branco);
+}
+
+.pagina-topo__texto {
+  color: #e3e9fb;
+}
+
+.voltar {
+  font-weight: 600;
+  color: var(--amarelo);
+}
+
+.pagina-cta {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
