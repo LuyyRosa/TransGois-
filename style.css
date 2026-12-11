@@ -1,8 +1,3 @@
-/* =========================================================
-   TRANSGOIS - style.css
-   Cores: azul royal, vermelho, branco e amarelo
-   ========================================================= */
-
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap");
 
 
@@ -147,7 +142,7 @@ h3 {
 }
 
 
-/* ---------- 5. HERO ---------- */
+/* ---------- 5. INICIO ---------- */
 .hero {
   padding: 5rem 0;
   background-color: var(--azul);
